@@ -1,0 +1,307 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <BaseHead
+    title="CBM & Weight Calculator | China Market Guide"
+    description="Calculate CBM (cubic meters), volumetric weight, and chargeable weight for your China shipment. Supports sea, air, and express courier."
+  />
+</head>
+<body>
+  <Header />
+  <main class="tool-main">
+    <div class="tool-header">
+      <h1>CBM &amp; Weight Calculator</h1>
+      <p>Calculate volume, volumetric weight, and chargeable weight for your shipment.</p>
+    </div>
+
+    <div class="tool-body">
+      <div class="mode-tabs">
+        <button class="tab-btn active" data-mode="single">Single Box</button>
+        <button class="tab-btn" data-mode="multi">Multiple Box Sizes</button>
+      </div>
+
+      <div class="calc-columns">
+        <div class="inputs-panel">
+          <div id="singleMode">
+            <h2 class="panel-title">Box Dimensions</h2>
+            <div class="unit-toggle">
+              <label>
+                <input type="radio" name="unit" value="cm" checked /> cm
+              </label>
+              <label>
+                <input type="radio" name="unit" value="inch" /> inch
+              </label>
+            </div>
+            <div class="dims-row">
+              <div class="field-group">
+                <label>Length</label>
+                <input type="number" id="length" placeholder="e.g. 40" min="0" step="0.1" />
+              </div>
+              <div class="field-group">
+                <label>Width</label>
+                <input type="number" id="width" placeholder="e.g. 30" min="0" step="0.1" />
+              </div>
+              <div class="field-group">
+                <label>Height</label>
+                <input type="number" id="height" placeholder="e.g. 20" min="0" step="0.1" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Number of boxes</label>
+              <input type="number" id="boxCount" placeholder="e.g. 50" min="1" step="1" value="1" />
+            </div>
+            <div class="field-group">
+              <label>Actual weight per box (kg)</label>
+              <input type="number" id="weightPerBox" placeholder="e.g. 2.5" min="0" step="0.1" />
+            </div>
+          </div>
+
+          <div id="multiMode" class="hidden">
+            <h2 class="panel-title">Multiple Box Sizes</h2>
+            <div id="boxRows">
+              <div class="box-row">
+                <div class="box-row-inputs">
+                  <input type="number" placeholder="L (cm)" class="dim-l" min="0" step="0.1" />
+                  <span>x</span>
+                  <input type="number" placeholder="W (cm)" class="dim-w" min="0" step="0.1" />
+                  <span>x</span>
+                  <input type="number" placeholder="H (cm)" class="dim-h" min="0" step="0.1" />
+                  <input type="number" placeholder="Qty" class="dim-qty" min="1" step="1" value="1" style="width:60px" />
+                  <input type="number" placeholder="kg/box" class="dim-kg" min="0" step="0.1" style="width:70px" />
+                  <button class="remove-row-btn">&#x2715;</button>
+                </div>
+              </div>
+            </div>
+            <button class="add-row-btn" id="addRow">+ Add another box size</button>
+          </div>
+
+          <div class="field-group" style="margin-top:1.5rem">
+            <label>Shipping method</label>
+            <select id="shippingMethod">
+              <option value="sea">Sea freight (CBM based)</option>
+              <option value="air">Air freight (volumetric divisor: 6000)</option>
+              <option value="express">Express courier (volumetric divisor: 5000)</option>
+            </select>
+          </div>
+
+          <button class="calc-btn" id="calcBtn">Calculate &rarr;</button>
+        </div>
+
+        <div class="results-panel" id="resultsPanel">
+          <div class="results-placeholder">
+            <p>Enter your box dimensions and click Calculate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-section">
+      <h2>How CBM & Volumetric Weight Work</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>CBM (Cubic Meter)</strong>
+          <p>Volume = L x W x H / 1,000,000 (when dimensions are in cm). Sea freight rates are priced per CBM for LCL shipments. 1 CBM = 1,000 liters.</p>
+        </div>
+        <div class="tip-card">
+          <strong>Volumetric Weight</strong>
+          <p>Air: CBM x 167 kg (divisor 6,000). Express: CBM x 200 kg (divisor 5,000). Carriers charge whichever is higher &mdash; actual weight or volumetric weight.</p>
+        </div>
+        <div class="tip-card">
+          <strong>Sea Freight LCL Rule</strong>
+          <p>LCL is charged on W/M basis: 1 W/M = 1 CBM or 1,000 kg, whichever is greater. Heavy, dense cargo is charged by weight; light bulky cargo by volume.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</body>
+</html>
+<script>
+  // Tab switching
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const singleMode = document.getElementById("singleMode");
+  const multiMode = document.getElementById("multiMode");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.mode;
+      singleMode.classList.toggle("hidden", mode !== "single");
+      multiMode.classList.toggle("hidden", mode !== "multi");
+    });
+  });
+
+  // Add/remove multi box rows
+  document.getElementById("addRow").addEventListener("click", () => {
+    const row = document.createElement("div");
+    row.className = "box-row";
+    row.innerHTML = `<div class="box-row-inputs">
+      <input type="number" placeholder="L (cm)" class="dim-l" min="0" step="0.1" />
+      <span>x</span>
+      <input type="number" placeholder="W (cm)" class="dim-w" min="0" step="0.1" />
+      <span>x</span>
+      <input type="number" placeholder="H (cm)" class="dim-h" min="0" step="0.1" />
+      <input type="number" placeholder="Qty" class="dim-qty" min="1" step="1" value="1" style="width:60px" />
+      <input type="number" placeholder="kg/box" class="dim-kg" min="0" step="0.1" style="width:70px" />
+      <button class="remove-row-btn">&#x2715;</button>
+    </div>`;
+    document.getElementById("boxRows").appendChild(row);
+  });
+
+  document.getElementById("boxRows").addEventListener("click", (e) => {
+    if (e.target.classList.contains("remove-row-btn")) {
+      const rows = document.querySelectorAll(".box-row");
+      if (rows.length > 1) e.target.closest(".box-row").remove();
+    }
+  });
+
+  function fmt2(n) { return n.toFixed(4); }
+  function fmt1(n) { return n.toFixed(2); }
+
+  document.getElementById("calcBtn").addEventListener("click", () => {
+    const method = document.getElementById("shippingMethod").value;
+    const divisor = method === "express" ? 5000 : 6000;
+    const isMulti = document.querySelector(".tab-btn.active").dataset.mode === "multi";
+
+    let totalCbm = 0;
+    let totalActualKg = 0;
+    let totalBoxes = 0;
+
+    if (isMulti) {
+      const rows = document.querySelectorAll(".box-row");
+      rows.forEach(row => {
+        const l = parseFloat(row.querySelector(".dim-l").value) || 0;
+        const w = parseFloat(row.querySelector(".dim-w").value) || 0;
+        const h = parseFloat(row.querySelector(".dim-h").value) || 0;
+        const qty = parseInt(row.querySelector(".dim-qty").value) || 1;
+        const kg = parseFloat(row.querySelector(".dim-kg").value) || 0;
+        if (l && w && h) {
+          totalCbm += (l * w * h / 1000000) * qty;
+          totalActualKg += kg * qty;
+          totalBoxes += qty;
+        }
+      });
+    } else {
+      const unitVal = document.querySelector("input[name=unit]:checked").value;
+      let l = parseFloat(document.getElementById("length").value) || 0;
+      let w = parseFloat(document.getElementById("width").value) || 0;
+      let h = parseFloat(document.getElementById("height").value) || 0;
+      const qty = parseInt(document.getElementById("boxCount").value) || 1;
+      const kg = parseFloat(document.getElementById("weightPerBox").value) || 0;
+      if (unitVal === "inch") { l *= 2.54; w *= 2.54; h *= 2.54; }
+      if (l && w && h) {
+        totalCbm = (l * w * h / 1000000) * qty;
+        totalActualKg = kg * qty;
+        totalBoxes = qty;
+      }
+    }
+
+    if (totalCbm === 0) {
+      alert("Please enter valid dimensions.");
+      return;
+    }
+
+    const volWeightKg = totalCbm * 1000000 / divisor;
+    const chargeableKg = Math.max(volWeightKg, totalActualKg);
+    const isVolChargeable = volWeightKg >= totalActualKg;
+
+    const resultsPanel = document.getElementById("resultsPanel");
+    const methodLabel = method === "sea" ? "Sea Freight (LCL)" : method === "air" ? "Air Freight" : "Express Courier";
+
+    resultsPanel.innerHTML = `
+      <h2 class="panel-title">Results</h2>
+      <div class="results-grid">
+        <div class="result-card highlight">
+          <div class="result-value">${fmt2(totalCbm)} CBM</div>
+          <div class="result-label">Total Volume</div>
+        </div>
+        ${totalActualKg > 0 ? `
+        <div class="result-card">
+          <div class="result-value">${fmt1(totalActualKg)} kg</div>
+          <div class="result-label">Actual Weight</div>
+        </div>` : ""}
+        ${method !== "sea" ? `
+        <div class="result-card ${isVolChargeable ? "highlight" : ""}">
+          <div class="result-value">${fmt1(volWeightKg)} kg</div>
+          <div class="result-label">Volumetric Weight (div ${divisor})</div>
+        </div>
+        <div class="result-card chargeable">
+          <div class="result-value">${fmt1(chargeableKg)} kg</div>
+          <div class="result-label">Chargeable Weight (${isVolChargeable ? "volumetric" : "actual"})</div>
+        </div>` : ""}
+        <div class="result-card">
+          <div class="result-value">${totalBoxes} boxes</div>
+          <div class="result-label">Total Boxes</div>
+        </div>
+        <div class="result-card">
+          <div class="result-value">${fmt2(totalCbm / totalBoxes)} CBM</div>
+          <div class="result-label">CBM per Box</div>
+        </div>
+      </div>
+      <div class="method-note">
+        <strong>Method: ${methodLabel}</strong>
+        ${method === "sea" ? "<p>LCL is charged by CBM. 1 W/M = 1 CBM or 1,000 kg (whichever greater).</p>" : ""}
+        ${method === "air" ? "<p>Volumetric weight = CBM &times; 167. You pay for whichever is higher.</p>" : ""}
+        ${method === "express" ? "<p>Volumetric weight = CBM &times; 200. You pay for whichever is higher.</p>" : ""}
+      </div>
+    `;
+  });
+</script>
+
+<style>
+  .tool-main { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+  .tool-header { text-align: center; margin-bottom: 2rem; }
+  .tool-header h1 { font-size: 2rem; color: #0f172a; margin-bottom: 0.5rem; }
+  .tool-header p { color: #64748b; }
+  .mode-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .tab-btn { padding: 0.5rem 1.25rem; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font-size: 0.85rem; cursor: pointer; color: #374151; }
+  .tab-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .calc-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .inputs-panel, .results-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.75rem; }
+  .results-panel { min-height: 250px; }
+  .panel-title { font-size: 1.1rem; color: #0f172a; margin: 0 0 1.25rem; }
+  .unit-toggle { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.9rem; }
+  .dims-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+  .field-group { margin-bottom: 1rem; }
+  .field-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 0.3rem; }
+  .field-group input, .field-group select { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #d1d5db; border-radius: 7px; font-size: 0.9rem; box-sizing: border-box; }
+  .field-group input:focus, .field-group select:focus { outline: none; border-color: #1d4ed8; }
+  .hidden { display: none; }
+  .box-row-inputs { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .box-row-inputs input { flex: 1; min-width: 60px; padding: 0.45rem 0.5rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.85rem; }
+  .box-row-inputs span { color: #94a3b8; }
+  .remove-row-btn { background: #fee2e2; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; color: #dc2626; font-size: 0.8rem; flex-shrink: 0; }
+  .add-row-btn { background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 7px; padding: 0.5rem 1rem; font-size: 0.85rem; cursor: pointer; color: #475569; width: 100%; margin-top: 0.5rem; }
+  .calc-btn { width: 100%; margin-top: 1rem; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.8rem; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .calc-btn:hover { background: #1e40af; }
+  .results-placeholder { text-align: center; padding: 3rem 1rem; color: #94a3b8; }
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .result-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem 1.25rem; }
+  .result-card.highlight { border-color: #1d4ed8; background: #eff6ff; }
+  .result-card.chargeable { border-color: #059669; background: #ecfdf5; }
+  .result-value { font-size: 1.4rem; font-weight: 700; color: #0f172a; }
+  .result-card.highlight .result-value { color: #1d4ed8; }
+  .result-card.chargeable .result-value { color: #059669; }
+  .result-label { font-size: 0.78rem; color: #64748b; margin-top: 0.2rem; }
+  .method-note { background: #f8fafc; border-radius: 8px; padding: 1rem; font-size: 0.85rem; }
+  .method-note strong { color: #0f172a; }
+  .method-note p { color: #475569; margin: 0.35rem 0 0; }
+  .tips-section { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #e2e8f0; }
+  .tips-section h2 { font-size: 1.2rem; color: #0f172a; margin-bottom: 1.25rem; }
+  .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .tip-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; }
+  .tip-card strong { display: block; color: #0f172a; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .tip-card p { color: #475569; font-size: 0.82rem; line-height: 1.6; margin: 0; }
+  @media (max-width: 768px) {
+    .calc-columns { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .dims-row { grid-template-columns: 1fr 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+  }
+</style>
