@@ -1,0 +1,226 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <BaseHead
+    title="Landed Cost Calculator | China Market Guide"
+    description="Calculate the true cost of importing from China including freight, duties, and fees."
+  />
+</head>
+<body>
+  <Header />
+  <main class="tool-main">
+    <div class="tool-header">
+      <h1>Landed Cost Calculator</h1>
+      <p>Find your true per-unit cost after freight, duties, and fees.</p>
+    </div>
+
+    <div class="tool-body">
+      <div class="calc-columns">
+        <div class="inputs-panel">
+          <h2 class="panel-title">Order Details</h2>
+
+          <div class="field-group">
+            <label>Product cost (USD)</label>
+            <input type="number" id="productCost" placeholder="e.g. 1500" min="0" step="0.01" />
+            <small>Total factory price for all units</small>
+          </div>
+
+          <div class="field-group">
+            <label>Units ordered</label>
+            <input type="number" id="units" placeholder="e.g. 500" min="1" step="1" />
+          </div>
+
+          <div class="field-group">
+            <label>Freight cost (USD)</label>
+            <input type="number" id="freightCost" placeholder="e.g. 450" min="0" step="0.01" />
+            <small>Sea, air, or express courier total</small>
+          </div>
+
+          <div class="field-group">
+            <label>Import duty rate (%)</label>
+            <input type="number" id="dutyRate" placeholder="e.g. 5" min="0" max="200" step="0.1" />
+            <small>Find at <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">hts.usitc.gov</a></small>
+          </div>
+
+          <div class="field-group">
+            <label>Customs broker fee (USD)</label>
+            <input type="number" id="brokerFee" placeholder="e.g. 150" min="0" step="0.01" />
+          </div>
+
+          <div class="field-group">
+            <label>Other fees (USD)</label>
+            <input type="number" id="otherFees" placeholder="e.g. 80" min="0" step="0.01" />
+            <small>Port handling, ISF filing, insurance, etc.</small>
+          </div>
+
+          <div class="field-group">
+            <label>Include Amazon FBA fees?</label>
+            <select id="includeFba">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+
+          <div class="field-group hidden" id="fbaGroup">
+            <label>FBA fee per unit (USD)</label>
+            <input type="number" id="fbaFee" placeholder="e.g. 3.50" min="0" step="0.01" />
+          </div>
+
+          <button class="calc-btn" id="calcBtn">Calculate Landed Cost &rarr;</button>
+        </div>
+
+        <div class="results-panel" id="resultsPanel">
+          <div class="results-placeholder">
+            <p>Fill in your order details on the left, then click Calculate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-section">
+      <h2>Tips for Accurate Calculations</h2>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>Finding Your Duty Rate</strong>
+          <p>Search hts.usitc.gov for your HTS code. Column 1 General rate applies to most Chinese imports. Add Section 301 tariffs on top if applicable.</p>
+        </div>
+        <div class="tip-card">
+          <strong>Freight Estimates</strong>
+          <p>Sea LCL: $300-800. Sea FCL (20ft): $1,500-3,000. Air freight: $4-8/kg. Express courier: $20-50/kg. Get real quotes from your freight forwarder.</p>
+        </div>
+        <div class="tip-card">
+          <strong>Other Fees Checklist</strong>
+          <p>ISF filing ($25-50), port exam fee if selected ($200-600), cargo insurance (0.3-0.5% of value), destination delivery charges.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</body>
+</html>
+<script>
+  const fbaSelect = document.getElementById("includeFba");
+  const fbaGroup = document.getElementById("fbaGroup");
+  const calcBtn = document.getElementById("calcBtn");
+  const resultsPanel = document.getElementById("resultsPanel");
+
+  fbaSelect.addEventListener("change", () => {
+    fbaGroup.classList.toggle("hidden", fbaSelect.value !== "yes");
+  });
+
+  function fmt(n) {
+    return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  calcBtn.addEventListener("click", () => {
+    const productCost = parseFloat(document.getElementById("productCost").value) || 0;
+    const units = parseInt(document.getElementById("units").value) || 0;
+    const freightCost = parseFloat(document.getElementById("freightCost").value) || 0;
+    const dutyRate = parseFloat(document.getElementById("dutyRate").value) || 0;
+    const brokerFee = parseFloat(document.getElementById("brokerFee").value) || 0;
+    const otherFees = parseFloat(document.getElementById("otherFees").value) || 0;
+    const includeFba = document.getElementById("includeFba").value === "yes";
+    const fbaFeePerUnit = includeFba ? (parseFloat(document.getElementById("fbaFee").value) || 0) : 0;
+
+    if (!productCost || !units) {
+      alert("Please enter at least your product cost and units ordered.");
+      return;
+    }
+
+    const cifValue = productCost + freightCost;
+    const dutyAmount = (cifValue * dutyRate) / 100;
+    const totalFbaFees = fbaFeePerUnit * units;
+    const totalLandedCost = productCost + freightCost + dutyAmount + brokerFee + otherFees + totalFbaFees;
+    const perUnitCost = units > 0 ? totalLandedCost / units : 0;
+
+    const breakdown = [
+      { label: "Product cost", value: productCost },
+      { label: "Freight", value: freightCost },
+      { label: "Import duty (" + dutyRate + "%)", value: dutyAmount },
+      { label: "Customs broker fee", value: brokerFee },
+      { label: "Other fees", value: otherFees },
+    ];
+    if (includeFba) breakdown.push({ label: "Amazon FBA fees", value: totalFbaFees });
+
+    const rows = breakdown
+      .filter(r => r.value > 0)
+      .map(r => {
+        const pct = (r.value / totalLandedCost) * 100;
+        return `<div class="breakdown-row">
+          <span class="breakdown-label">${r.label}</span>
+          <div class="breakdown-bar-wrap"><div class="breakdown-bar" style="width:${Math.min(pct,100).toFixed(1)}%"></div></div>
+          <span class="breakdown-value">${fmt(r.value)}</span>
+          <span class="breakdown-pct">${pct.toFixed(1)}%</span>
+        </div>`;
+      }).join("");
+
+    resultsPanel.innerHTML = `
+      <div class="results-summary">
+        <div class="result-block">
+          <div class="result-amount">${fmt(perUnitCost)}</div>
+          <div class="result-label">per unit landed cost</div>
+        </div>
+        <div class="result-block">
+          <div class="result-amount-sm">${fmt(totalLandedCost)}</div>
+          <div class="result-label">total shipment cost</div>
+        </div>
+      </div>
+      <div class="breakdown-section">
+        <h3>Cost Breakdown</h3>
+        ${rows}
+      </div>
+      <p class="results-note">Estimate only. Actual costs may vary.</p>
+    `;
+  });
+</script>
+
+<style>
+  .tool-main { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+  .tool-header { text-align: center; margin-bottom: 2.5rem; }
+  .tool-header h1 { font-size: 2rem; color: #0f172a; margin-bottom: 0.5rem; }
+  .tool-header p { color: #64748b; }
+  .calc-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .inputs-panel, .results-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.75rem; }
+  .results-panel { min-height: 300px; }
+  .panel-title { font-size: 1.1rem; color: #0f172a; margin: 0 0 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; }
+  .field-group { margin-bottom: 1.1rem; }
+  .field-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 0.3rem; }
+  .field-group input, .field-group select { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #d1d5db; border-radius: 7px; font-size: 0.9rem; box-sizing: border-box; }
+  .field-group input:focus, .field-group select:focus { outline: none; border-color: #1d4ed8; }
+  .field-group small { display: block; color: #94a3b8; font-size: 0.75rem; margin-top: 0.25rem; }
+  .field-group small a { color: #1d4ed8; }
+  .hidden { display: none; }
+  .calc-btn { width: 100%; margin-top: 0.75rem; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; padding: 0.8rem; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .calc-btn:hover { background: #1e40af; }
+  .results-placeholder { text-align: center; padding: 3rem 1rem; color: #94a3b8; }
+  .results-summary { display: flex; gap: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f1f5f9; margin-bottom: 1.5rem; }
+  .result-block { flex: 1; }
+  .result-amount { font-size: 2rem; font-weight: 700; color: #1d4ed8; }
+  .result-amount-sm { font-size: 1.4rem; font-weight: 700; color: #0f172a; }
+  .result-label { font-size: 0.8rem; color: #64748b; margin-top: 0.2rem; }
+  .breakdown-section h3 { font-size: 0.9rem; color: #374151; margin: 0 0 1rem; }
+  .breakdown-row { display: grid; grid-template-columns: 1fr auto auto; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.75rem; }
+  .breakdown-bar-wrap { grid-column: 1 / -1; background: #f1f5f9; border-radius: 4px; height: 6px; margin-bottom: 0.2rem; }
+  .breakdown-bar { background: #1d4ed8; border-radius: 4px; height: 100%; }
+  .breakdown-label { font-size: 0.82rem; color: #374151; }
+  .breakdown-value { font-size: 0.82rem; font-weight: 600; }
+  .breakdown-pct { font-size: 0.75rem; color: #94a3b8; }
+  .results-note { font-size: 0.75rem; color: #94a3b8; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #f1f5f9; }
+  .tips-section { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #e2e8f0; }
+  .tips-section h2 { font-size: 1.2rem; color: #0f172a; margin-bottom: 1.25rem; }
+  .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .tip-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; }
+  .tip-card strong { display: block; color: #0f172a; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .tip-card p { color: #475569; font-size: 0.82rem; line-height: 1.6; margin: 0; }
+  @media (max-width: 768px) {
+    .calc-columns { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .results-summary { flex-direction: column; }
+  }
+</style>
