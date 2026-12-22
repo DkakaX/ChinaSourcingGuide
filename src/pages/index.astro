@@ -42,6 +42,7 @@ const websiteSchema = {
         <div class="hero-cta">
           <a href="/guides/1688" class="btn-primary">Start with 1688</a>
           <a href="/blog" class="btn-secondary">Browse All Guides</a>
+          <a href="/china/shenzhen/" class="btn-secondary">Explore Shenzhen</a>
         </div>
       </div>
     </section>
@@ -65,6 +66,11 @@ const websiteSchema = {
             <span class="topic-icon">🚢</span>
             <strong>Shipping &amp; Logistics</strong>
             <p>Incoterms explained, freight forwarders, FBA shipping from China.</p>
+          </a>
+          <a href="/china/shenzhen/" class="topic-card">
+            <span class="topic-icon">📍</span>
+            <strong>Shenzhen Business Travel</strong>
+            <p>Explore Shenzhen’s markets, industries, food, entertainment and transportation.</p>
           </a>
           <a href="/guides/markets" class="topic-card">
             <span class="topic-icon">🏪</span>
@@ -175,7 +181,7 @@ const websiteSchema = {
   .topics h2 { font-size: 1.75rem; color: #0f172a; text-align: center; margin-bottom: 2rem; }
   .topic-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.5rem;
   }
   .topic-card {

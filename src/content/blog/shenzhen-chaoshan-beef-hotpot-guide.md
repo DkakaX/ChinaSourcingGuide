@@ -74,7 +74,7 @@ Chaoshan beef hot pot is about appreciating the different textures and flavors o
 
 ## Sources
 
-- [EYESHENZHEN / Shenzhen Daily: “Try Chaoshan Beef Hot Pot in Winter”](https://www.eyeshenzhen.com/content/2018-03/22/content_18722393.htm)
+- [EYESHENZHEN / Shenzhen Daily: “Try Chaoshan Beef Hot Pot in Winter”](https://www.amazingshenzhen.com.cn/content/2018-03/22/content_18722393.htm)
 - [Touch Shanghai: “Hot Spots for Hot Pots Delight Meat Gourmets”](https://touch.shio.gov.cn/jsp/jrsh_detail.jsp?id=1505)
 
 *Beef-cut names and menus vary between restaurants. Ask staff about ingredients, preparation and cooking guidance, especially if you have dietary restrictions.*

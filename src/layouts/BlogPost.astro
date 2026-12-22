@@ -12,11 +12,18 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { AFFILIATES, type AffiliateKey } from '../affiliates';
+import { getShenzhenTopic } from '../data/shenzhen-topics';
 import { ADSENSE_SLOTS, SITE_AUTHOR, SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'] & { slug?: string };
 
-const { title, description, pubDate, updatedDate, heroImage, category, affiliates } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, category, affiliates, slug } = Astro.props;
+const shenzhenTopic = getShenzhenTopic(slug);
+const counterpart = slug === 'shenzhen-huaqiangbei-electronics-market-guide'
+  ? { href: '/blog/shenzhen-huaqiangbei-electronics-market/', label: "Practical guide for foreign electronics buyers" }
+  : slug === 'shenzhen-huaqiangbei-electronics-market'
+    ? { href: '/blog/shenzhen-huaqiangbei-electronics-market-guide/', label: 'What is Huaqiangbei? History and electronics district overview' }
+    : null;
 
 // Only keep affiliate keys that exist in the registry.
 const ctaKeys = (affiliates ?? []).filter(
@@ -75,6 +82,11 @@ const breadcrumbSchema = {
           </div>
         )}
 
+        {shenzhenTopic && <nav class="city-crumb" aria-label="Shenzhen guide">
+          <a href="/china/shenzhen/">Shenzhen</a>
+          <span aria-hidden="true"> / </span>
+          <a href={`/china/shenzhen/#${shenzhenTopic.id}`}>{shenzhenTopic.label}</a>
+        </nav>}
         <!-- Article Header -->
         <header class="post-header">
           {category && <span class="category-badge">{category}</span>}
@@ -97,6 +109,12 @@ const breadcrumbSchema = {
         <div class="prose">
           <slot />
         </div>
+
+        {shenzhenTopic && <aside class="city-guide-box">
+          <h2>Discover more of Shenzhen</h2>
+          {counterpart && <p><a href={counterpart.href}>{counterpart.label}</a></p>}
+          <p><a href={`/china/shenzhen/#${shenzhenTopic.id}`}>Explore {shenzhenTopic.label.toLowerCase()}</a> · <a href="/china/shenzhen/">Shenzhen Business Travel Guide</a></p>
+        </aside>}
 
         <!-- Bottom-of-article ad (renders only when slot configured) -->
         <AdUnit slot={ADSENSE_SLOTS.articleBottom} />
@@ -132,11 +150,22 @@ const breadcrumbSchema = {
         )}
       </article>
     </main>
+    {shenzhenTopic && <script is:inline define:vars={{ topic: shenzhenTopic.id, slug }}>
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'shenzhen_article_view', { shenzhen_topic: topic, content_id: slug });
+      }
+    </script>}
     <Footer />
   </body>
 </html>
 
 <style>
+  .city-crumb { font-size: .86rem; margin-bottom: 1rem; color: #64748b; }
+  .city-crumb a, .city-guide-box a { color: #17668b; }
+  .city-guide-box { margin: 2rem 0; padding: 1.25rem; background: #f1f7fa; border: 1px solid #dbe7ef; border-radius: 12px; }
+  .city-guide-box h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+  .city-guide-box p { font-size: .95rem; margin: .5rem 0; }
+
   .post-main {
     max-width: 780px;
     margin: 2rem auto;

@@ -27,14 +27,14 @@ const categories = [...new Set(posts.map(p => p.data.category).filter(Boolean))]
     <main class="page-main">
       <div class="page-header">
         <h1>All Guides &amp; Articles</h1>
-        <p>{posts.length} articles covering everything about sourcing from China.</p>
+        <p>{posts.length} articles covering China sourcing, business travel and local experiences.</p>
       </div>
 
       {categories.length > 0 && (
         <div class="category-filters">
-          <a href="/blog" class="filter-tag active">All</a>
+          <a href="/blog" data-category="" class="filter-tag active">All</a>
           {categories.map(cat => (
-            <a href={`/blog?cat=${encodeURIComponent(cat!)}`} class="filter-tag">{cat}</a>
+            <a href={`/blog?cat=${encodeURIComponent(cat!)}`} data-category={cat} class="filter-tag">{cat}</a>
           ))}
         </div>
       )}
@@ -43,7 +43,7 @@ const categories = [...new Set(posts.map(p => p.data.category).filter(Boolean))]
 
       <div class="article-grid">
         {posts.map(post => (
-          <a href={`/blog/${post.id}`} class="article-card">
+          <a href={`/blog/${post.id}`} class="article-card" data-post-category={post.data.category ?? ""}>
             {post.data.category && (
               <span class="card-category">{post.data.category}</span>
             )}
@@ -58,7 +58,24 @@ const categories = [...new Set(posts.map(p => p.data.category).filter(Boolean))]
   </body>
 </html>
 
+<script>
+  const category = new URLSearchParams(location.search).get('cat') || '';
+  const filters = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-category]'));
+  if (filters.some(link => link.dataset.category === category)) {
+    filters.forEach(link => {
+      const selected = link.dataset.category === category;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    if (category) document.querySelectorAll<HTMLElement>('[data-post-category]').forEach(card => {
+      card.hidden = card.dataset.postCategory !== category;
+    });
+  }
+</script>
 <style>
+  .article-card[hidden] { display: none; }
+
   .page-main {
     max-width: 1100px;
     margin: 2rem auto;

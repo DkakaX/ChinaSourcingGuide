@@ -3,6 +3,19 @@ import BaseHead from '../../../components/BaseHead.astro';
 import Footer from '../../../components/Footer.astro';
 import Header from '../../../components/Header.astro';
 import places from '../../../data/shenzhen-places.json';
+import { getCollection } from 'astro:content';
+import { shenzhenTopics } from '../../../data/shenzhen-topics';
+
+const allPosts = await getCollection('blog');
+const topics = shenzhenTopics.map(topic => ({
+  ...topic,
+  articles: topic.articleIds.flatMap(id => {
+    const post = allPosts.find(p => p.id === id);
+    return post ? [post] : [];
+  }),
+  places: places.filter(place => topic.placeCategories.includes(place.category)),
+}));
+const guideCount = new Set(topics.flatMap(topic => topic.articles.map(post => post.id))).size;
 
 const districts = [
   { name: 'Futian', zh: '福田', focus: 'Business district, convention venues, finance and Huaqiangbei electronics trading.' },
@@ -25,13 +38,15 @@ const categories = [
   { key: 'company_cluster', label: 'Company campuses', icon: '🏢' },
   { key: 'business_district', label: 'Business districts', icon: '🌆' },
   { key: 'business_institution', label: 'Institutions', icon: '🏛️' },
+  { key: 'attraction', label: 'Attractions', icon: '🎡' },
+  { key: 'cultural_site', label: 'Cultural places', icon: '🎨' },
 ];
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'TravelGuide',
   name: 'Shenzhen Business Travel Guide',
-  description: 'A practical guide to Shenzhen business districts, wholesale markets, industrial clusters, exhibition venues and transport hubs.',
+  description: 'Discover Shenzhen’s markets, industries, food, entertainment, cultural attractions and transport hubs.',
   url: 'https://www.chinamarketguide.club/china/shenzhen/',
   inLanguage: 'en',
   about: { '@type': 'City', name: 'Shenzhen', containedInPlace: { '@type': 'AdministrativeArea', name: 'Guangdong, China' } },
@@ -42,31 +57,77 @@ const schema = {
 <html lang="en">
   <head>
     <BaseHead
-      title="Shenzhen Business Travel Guide: Markets, Factories & Districts"
-      description="Plan a business trip to Shenzhen, China. Explore Huaqiangbei, industrial clusters, exhibition venues, transport hubs and key business districts."
+      title="Shenzhen Business Travel Guide | Markets, Food & Things to Do"
+      description="Discover Shenzhen’s business markets, industrial clusters, local food, theme parks, cultural attractions and transportation for your next trip."
     />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
     <Header />
-    <main>
+    <main class="city-main">
       <section class="hero">
         <div class="hero-inner">
           <p class="eyebrow">CHINA BUSINESS TRAVEL · CITY GUIDE</p>
           <h1>Shenzhen Business Travel Guide</h1>
-          <p class="intro">Find the markets, manufacturing clusters, exhibition venues and business districts that matter for your trip to Shenzhen.</p>
+          <p class="intro">Discover where to do business, what to eat and how to spend your time in Shenzhen, from electronics markets and industrial clusters to local food and theme parks.</p>
           <div class="hero-actions">
-            <a class="primary" href="#places">Explore business places</a>
-            <a class="secondary" href="#districts">Explore districts</a>
+            <a class="primary" href="#explore">Explore topics</a>
+            <a class="secondary" href="#places">Find places</a>
           </div>
-          <p class="note">Independent city guide for international buyers, exhibitors and business visitors.</p>
         </div>
       </section>
 
       <section class="quick-facts">
-        <div><strong>9</strong><span>Districts covered</span></div>
-        <div><strong>{places.length}</strong><span>Starter place records</span></div>
-        <div><strong>8</strong><span>Place categories</span></div>
+        <div><strong>{guideCount}</strong><span>Local guides</span></div>
+        <div><strong>{places.length}</strong><span>Places in the directory</span></div>
+        <div><strong>{topics.length}</strong><span>Topics to explore</span></div>
+      </section>
+
+
+      <section class="content-section topic-overview" id="explore">
+        <div class="section-heading">
+          <p class="eyebrow dark">EXPLORE SHENZHEN</p>
+          <h2>What would you like to discover?</h2>
+          <p>Start with the places and experiences that match your interests.</p>
+        </div>
+        <nav class="topic-grid" aria-label="Shenzhen topics">
+          {topics.map(topic => (
+            <a class="topic-card" href={`#${topic.id}`} data-shenzhen-action="topic" data-topic={topic.id}>
+              <strong>{topic.label}</strong>
+              <span>{topic.intro}</span>
+              <small>{topic.articles.length > 0 ? `${topic.articles.length} guide${topic.articles.length === 1 ? '' : 's'}` : `${topic.places.length} places`} <span aria-hidden="true">↗</span></small>
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      <section class="content-section topic-details" aria-label="Shenzhen guides by topic">
+        {topics.map(topic => (
+          <section class="topic-section" id={topic.id}>
+            <h2>{topic.label}</h2>
+            <p class="topic-intro">{topic.intro}</p>
+            {topic.articles.length > 0 && (
+              <div class="guide-grid">
+                {topic.articles.map(post => (
+                  <a class="guide-card" href={`/blog/${post.id}/`} data-shenzhen-action="guide" data-topic={topic.id} data-slug={post.id}>
+                    <span>{post.data.category}</span>
+                    <h3>{post.data.title}</h3>
+                    <p>{post.data.description}</p>
+                    <small>Read guide <span aria-hidden="true">→</span></small>
+                  </a>
+                ))}
+              </div>
+            )}
+            {topic.places.length > 0 && (
+              <div class="place-links">
+                <h3>Places to know</h3>
+                <ul>{topic.places.map(place => (
+                  <li><a href={`#place-${place.id}`} data-shenzhen-action="place" data-topic={topic.id} data-slug={place.id}>{place.name}</a></li>
+                ))}</ul>
+              </div>
+            )}
+          </section>
+        ))}
       </section>
 
       <section class="content-section" id="districts">
@@ -94,10 +155,10 @@ const schema = {
         </div>
         <div class="category-grid">
           {categories.map((category) => (
-            <a href="#places" class="category-card">
+            <a href={`#directory-${category.key}`} class="category-card">
               <span>{category.icon}</span>
               <strong>{category.label}</strong>
-              <small>{places.filter((place) => place.category === category.key).length} starter listings</small>
+              <small>{places.filter((place) => place.category === category.key).length} places</small>
             </a>
           ))}
         </div>
@@ -106,24 +167,31 @@ const schema = {
       <section class="content-section" id="places">
         <div class="section-heading">
           <p class="eyebrow dark">STARTER DIRECTORY</p>
-          <h2>Business places in Shenzhen</h2>
-          <p>This is an initial research directory. Confirm exact addresses, opening hours, access rules and contact details with the venue or organizer before travelling.</p>
+          <h2>Places in Shenzhen</h2>
+          <p>Explore business and leisure places by category. Where an official source has confirmed an address or area, it is shown below. Confirm opening hours, access rules and other details directly with the venue or organizer before travelling.</p>
         </div>
-        <div class="place-grid">
-          {places.map((place) => (
-            <article class="place-card">
+        {categories.map(category => (
+        <section class="directory-group" id={`directory-${category.key}`}>
+          <h3 class="directory-heading">{category.label}</h3>
+          <div class="place-grid">
+          {places.filter(place => place.category === category.key).map((place) => (
+            <article class="place-card" id={`place-${place.id}`}>
               <div class="place-topline">
-                <span class="place-category">{categories.find((item) => item.key === place.category)?.label ?? 'Business place'}</span>
-                <span class="status">Details to verify</span>
+                <span class="place-category">{categories.find((item) => item.key === place.category)?.label ?? 'Place'}</span>
+                <span class="status">{place.last_verified ? `Address / area checked ${place.last_verified}` : "Details to verify"}</span>
               </div>
               <h3>{place.name}</h3>
               <p class="place-chinese">{place.name_zh} · {place.district_zh}</p>
               <p>{place.summary}</p>
               <div class="place-meta"><strong>District:</strong> {place.district}</div>
+              {place.address && <div class="place-meta"><strong>Address:</strong> {place.address}</div>}
+              {place.last_verified && <a class="official-link" href={place.source_urls[0]} target="_blank" rel="noopener noreferrer">Address source ↗</a>}
               {place.website && <a class="official-link" href={place.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>}
             </article>
           ))}
-        </div>
+          </div>
+        </section>
+        ))}
       </section>
 
       <section class="content-section tips">
@@ -155,19 +223,57 @@ const schema = {
   </body>
 </html>
 
+<script is:inline>
+  document.addEventListener('click', function(event) {
+    if (!(event.target instanceof Element)) return;
+    const anchor = event.target.closest('[data-shenzhen-action]');
+    if (!anchor || typeof window.gtag !== 'function') return;
+    const action = anchor.dataset.shenzhenAction;
+    const names = {topic: 'shenzhen_topic_click', guide: 'shenzhen_guide_click', place: 'shenzhen_place_click'};
+    if (!Object.prototype.hasOwnProperty.call(names, action)) return;
+    const params = { shenzhen_topic: anchor.dataset.topic };
+    if (anchor.dataset.slug) params.content_id = anchor.dataset.slug;
+    window.gtag('event', names[action], params);
+  });
+</script>
 <style>
+  .city-main { width: 100%; max-width: none; padding: 0; box-sizing: border-box; }
+  .city-main :global(section[id]), .city-main :global(article[id]) { scroll-margin-top: 80px; }
+  .hero h1 { color: #fff; }
+  .topic-overview { padding-top: 2rem; padding-bottom: 2rem; }
+  .topic-grid, .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .topic-card, .guide-card { display: flex; flex-direction: column; gap: .6rem; color: #17354c; text-decoration: none; border: 1px solid #dae5eb; padding: 1.35rem; border-radius: 12px; background: #fff; min-width: 0; }
+  .topic-card:hover, .guide-card:hover, .topic-card:focus-visible, .guide-card:focus-visible { border-color: #24708f; background: #f2f8fb; }
+  .topic-card > strong { font-size: 1.12rem; }
+  .topic-card > span, .guide-card p, .topic-intro { font-size: .96rem; line-height: 1.6; color: #526779; margin: 0; }
+  .topic-card small, .guide-card small { color: #17668b; font-weight: 700; font-size: .84rem; margin-top: auto; }
+  .topic-details { padding-top: .5rem; }
+  .topic-section { border-top: 1px solid #e1e9ee; padding: 1.6rem 0; }
+  .topic-section > h2 { font-size: 1.65rem; }
+  .topic-intro { margin-bottom: 1rem; }
+  .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-card > span { font-size: .72rem; font-weight: 700; color: #24708f; text-transform: uppercase; }
+  .guide-card h3 { font-size: 1.12rem; margin: 0; }
+  .place-links { margin-top: 1rem; }
+  .place-links h3 { font-size: .95rem; }
+  .place-links ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+  .place-links a { display: block; border-radius: 6px; padding: .4rem .65rem; background: #edf5f8; color: #174a72; font-size: .86rem; }
+  .directory-group { margin-bottom: 2rem; }
+  .directory-heading { font-size: 1.2rem; margin-bottom: .85rem; }
+  @media (max-width: 760px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .guide-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 440px) { .topic-grid { grid-template-columns: 1fr; } }
+
   :global(body) { margin: 0; color: #172033; background: #fff; }
-  .hero { background: linear-gradient(120deg, #102a43, #174a72 62%, #246b8f); color: white; padding: 5.5rem 1.5rem 4.5rem; }
+  .hero { background: linear-gradient(120deg, #102a43, #174a72 62%, #246b8f); color: white; padding: 3rem 1.5rem 3rem; }
   .hero-inner { max-width: 1080px; margin: 0 auto; }
   .eyebrow { color: #a9d8ee; font-size: .75rem; font-weight: 800; letter-spacing: .16em; margin: 0 0 1rem; }
   .eyebrow.dark { color: #24708f; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.04; max-width: 850px; margin: 0 0 1.25rem; letter-spacing: -.04em; }
-  .intro { max-width: 720px; color: #d7e8f2; font-size: 1.2rem; line-height: 1.7; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.04; max-width: 960px; margin: 0 0 1.25rem; letter-spacing: -.04em; }
+  .intro { max-width: 720px; color: #d7e8f2; font-size: 1.1rem; line-height: 1.6; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
   .hero-actions a { padding: .85rem 1.2rem; border-radius: 7px; text-decoration: none; font-weight: 700; }
   .primary { background: white; color: #123b58; }
   .secondary { border: 1px solid #b8d8e8; color: white; }
-  .note { margin-top: 2rem; color: #b9d2df; font-size: .85rem; }
   .quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1080px; margin: -1px auto 0; padding: 1.8rem 1.5rem; gap: 1rem; border-bottom: 1px solid #e5edf2; }
   .quick-facts div { display: flex; align-items: baseline; gap: .65rem; }
   .quick-facts strong { font-size: 1.8rem; color: #174a72; }
@@ -204,8 +310,12 @@ const schema = {
   .sources a { color: #17668b; }
   .disclaimer { font-size: .8rem; line-height: 1.6; color: #718292; }
   @media (max-width: 760px) {
-    .hero { padding: 4rem 1.25rem 3rem; }
-    .quick-facts { padding: 1.3rem 1.25rem; }
+    .hero { padding: 2rem 1.25rem 2rem; }
+    .quick-facts { padding: 1.1rem 1.25rem; }
+    .hero h1 { font-size: 2rem; }
+    .intro { font-size: 1rem; line-height: 1.5; }
+    .hero-actions { gap: .5rem; margin-top: 1rem; }
+    .hero-actions a { font-size: .9rem; padding: .6rem .8rem; }
     .quick-facts div { flex-direction: column; gap: .1rem; }
     .district-grid, .category-grid { grid-template-columns: repeat(2, 1fr); }
     .place-grid, .tips-grid { grid-template-columns: 1fr; }

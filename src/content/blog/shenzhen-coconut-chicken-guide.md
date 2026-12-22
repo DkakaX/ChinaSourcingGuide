@@ -83,6 +83,6 @@ Coconut chicken is more than chicken in a coconut-flavored soup. It is a dish wi
 ## Sources
 
 - [Shenzhen News / Jing Bao: “Exploring the Origin of Shenzhen's Signature Coconut Chicken”](https://sznews.com/news/content/2022-09/08/content_25358576.htm)
-- [Shenzhen News: “Discovering Shenzhen's Local Food Culture”](https://www.sznews.com/news/content/2024-07/15/content_31082859.htm)
+- [Shenzhen News: “Discovering Shenzhen's Local Food Culture”](https://sznews.com/news/content/2024-07/15/content_31082859.htm)
 
 *Restaurant locations, menus and prices can change. Check current details directly with a restaurant before visiting.*
