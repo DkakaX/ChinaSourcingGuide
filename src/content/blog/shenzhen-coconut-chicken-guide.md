@@ -2,6 +2,16 @@
 title: "What Is Coconut Chicken? The Shenzhen Story Behind This Local Favorite"
 description: "Discover coconut chicken hot pot, how it is made, what it tastes like, and why Shenzhen is closely associated with this popular dish."
 pubDate: 2026-12-21
+coverPhoto:
+  src: "/images/shenzhen/coconut-chicken/coconut-hotpot.webp"
+  width: 1200
+  height: 1600
+  alt: "Coconut chicken hot pot (2019; shooting location not specified by the source)."
+  caption: "Coconut chicken hot pot (2019; shooting location not specified by the source)."
+  credit: "Good Free Photos (source)"
+  source: "https://www.goodfreephotos.com/food/coconut-chicken-hotpot.jpg.php"
+  license: "CC0 / Public Domain"
+  licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 category: "Shenzhen Food"
 tags: ["Shenzhen", "coconut chicken", "Chinese food", "Hainan cuisine", "food culture"]
 author: "China Market Guide"
@@ -30,6 +40,8 @@ It is therefore more precise to say that the ingredients have Hainan roots, whil
 ## What Does It Taste Like?
 
 The first thing many diners notice is the aroma of the broth. Coconut water gives it a gentle sweetness, while the chicken adds a savory flavor as it cooks. Compared with a heavily seasoned or chili-based hot pot, coconut chicken is usually milder.
+
+<figure class="article-photo"><img src="/images/shenzhen/coconut-chicken/coconut-soup.webp" width="1200" height="900" alt="A single-serving bowl of coconut chicken soup, Woodlands, Singapore (August 2021); a soup presentation rather than a communal hot pot." loading="lazy" decoding="async"><figcaption>A single-serving bowl of coconut chicken soup, Woodlands, Singapore (August 2021); a soup presentation rather than a communal hot pot.<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Yeziji_Hainanese_coconut_chicken_soup.jpg">Jpatokal / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
 
 The dish is not necessarily sweet in the way a coconut drink or dessert is sweet. Its appeal is the balance between the natural fragrance of coconut water and the flavor of chicken.
 
@@ -63,6 +75,8 @@ Menus and portion sizes differ between restaurants. Ask whether chicken is price
 ## Why Is It Worth Trying in Shenzhen?
 
 Shenzhen is a city shaped by migration, trade and food cultures from across southern China. Coconut chicken is a good example of that mix: Hainan ingredients, a story associated with a Shenzhen restaurant, and a dining style that became popular well beyond the city.
+
+<figure class="article-photo"><img src="/images/shenzhen/coconut-chicken/coconut-restaurant.webp" width="1200" height="900" alt="A coconut chicken hot pot restaurant at Tianan Cloud Park, Longgang, Shenzhen (April 2025; storefront photograph, not a current restaurant recommendation)." loading="lazy" decoding="async"><figcaption>A coconut chicken hot pot restaurant at Tianan Cloud Park, Longgang, Shenzhen (April 2025; storefront photograph, not a current restaurant recommendation).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Longgang_HuanCheng_North_Road_n_Julifuren_Road_TianAn_Cloud_Park_shop_HaiNanLi_Coconut_Chicken_Hot_Pot_Restaurant_April_2025_R12S_01.jpg">TIADMEAEYPM / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0">CC0 1.0</a> · Resized and compressed</span></figcaption></figure>
 
 For visitors, it is also an easy way to try a local favorite without starting with a very spicy hot pot. It works for a casual meal with friends, family or colleagues.
 

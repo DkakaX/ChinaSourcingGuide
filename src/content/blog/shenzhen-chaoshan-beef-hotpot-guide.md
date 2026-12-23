@@ -2,6 +2,16 @@
 title: "What Is Chaoshan Beef Hot Pot? A Shenzhen Guide to This Guangdong Favorite"
 description: "Discover Chaoshan beef hot pot, its light broth, carefully separated beef cuts, dipping sauces and why it is popular in Shenzhen."
 pubDate: 2026-12-21
+coverPhoto:
+  src: "/images/shenzhen/chaoshan-beef-hotpot/beef-baheli.webp"
+  width: 1200
+  height: 800
+  alt: "Chaoshan beef hot pot with sliced beef and dipping sauces at Baheli Haiji, Beijing (October 2022)."
+  caption: "Chaoshan beef hot pot with sliced beef and dipping sauces at Baheli Haiji, Beijing (October 2022)."
+  credit: "N509FZ / Wikimedia Commons"
+  source: "https://commons.wikimedia.org/wiki/File:Chaoshan_Beef_Hot_Pot_at_Baheli_Haiji,_ZGC1_(20221003132726).jpg"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
 category: "Shenzhen Food"
 tags: ["Shenzhen", "Chaoshan", "beef hot pot", "Guangdong food", "Chinese cuisine"]
 author: "China Market Guide"
@@ -20,6 +30,8 @@ A defining feature is the way beef is separated into named cuts. Menus may list 
 ## Why Are There So Many Beef Cuts on the Menu?
 
 The appeal is not just “beef in a pot.” Different parts of the animal have different proportions of lean meat, connective tissue and fat, which creates different textures.
+
+<figure class="article-photo"><img src="/images/shenzhen/chaoshan-beef-hotpot/beef-hotpot.webp" width="1200" height="900" alt="Plates of different cuts of beef for Chaoshan beef hot pot (November 2019; shooting location not specified by the source)." loading="lazy" decoding="async"><figcaption>Plates of different cuts of beef for Chaoshan beef hot pot (November 2019; shooting location not specified by the source).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Chaoshan_Cuisine3.jpg">Clarayyt / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
 
 Common menu names include:
 
@@ -45,6 +57,8 @@ Beef balls are another popular item. They are known for their firm, bouncy textu
 ## How Do People Eat It?
 
 A typical meal is shared around a simmering pot. Restaurants may suggest a sequence for trying different cuts, but cooking times depend on slice thickness, the temperature of the broth and food-safety requirements.
+
+<figure class="article-photo"><img src="/images/shenzhen/chaoshan-beef-hotpot/beef-2025.webp" width="960" height="1169" alt="Chaoshan beef hot pot with sliced meat and beef balls (October 2025; shooting location not specified by the source)." loading="lazy" decoding="async"><figcaption>Chaoshan beef hot pot with sliced meat and beef balls (October 2025; shooting location not specified by the source).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:%E6%BD%AE%E6%B1%95%E7%89%9B%E8%82%89%E7%81%AB%E9%94%85.jpg">Guwiqiie / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
 
 A useful first-time approach is:
 
