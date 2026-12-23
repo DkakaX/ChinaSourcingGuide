@@ -13,6 +13,18 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+      // Optional, locally hosted editorial photo with required licensing and accessibility metadata.
+      coverPhoto: z.object({
+        src: z.string().startsWith('/images/'),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+        alt: z.string().min(1),
+        caption: z.string().min(1),
+        credit: z.string().min(1),
+        source: z.string().url(),
+        license: z.string().min(1),
+        licenseUrl: z.string().url(),
+      }).optional(),
 			category: z.string().optional(),
 			tags: z.array(z.string()).optional(),
 			featured: z.boolean().optional(),

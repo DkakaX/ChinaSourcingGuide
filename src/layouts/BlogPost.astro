@@ -17,7 +17,7 @@ import { ADSENSE_SLOTS, SITE_AUTHOR, SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'] & { slug?: string };
 
-const { title, description, pubDate, updatedDate, heroImage, category, affiliates, slug } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, coverPhoto, category, affiliates, slug } = Astro.props;
 const shenzhenTopic = getShenzhenTopic(slug);
 const counterpart = slug === 'shenzhen-huaqiangbei-electronics-market-guide'
   ? { href: '/blog/shenzhen-huaqiangbei-electronics-market/', label: "Practical guide for foreign electronics buyers" }
@@ -31,7 +31,9 @@ const ctaKeys = (affiliates ?? []).filter(
 );
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const imageURL = heroImage
+const imageURL = coverPhoto
+  ? new URL(coverPhoto.src, Astro.site)
+  : heroImage
   ? new URL(heroImage.src, Astro.site)
   : new URL('/blog-placeholder-1.jpg', Astro.site);
 
@@ -67,13 +69,13 @@ const breadcrumbSchema = {
 
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} type="article" />
+    <BaseHead title={title} description={description} image={coverPhoto?.src ?? heroImage} type="article" />
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </head>
   <body>
     <Header />
-    <main class="post-main">
+    <main class:list={['post-main', { 'illustrated-post': Boolean(coverPhoto) }]}>
       <article class="post-article">
         <!-- Hero Image -->
         {heroImage && (
@@ -98,6 +100,15 @@ const breadcrumbSchema = {
             )}
           </div>
         </header>
+
+        {coverPhoto && (
+          <figure class="cover-photo">
+            <img src={coverPhoto.src} width={coverPhoto.width} height={coverPhoto.height} alt={coverPhoto.alt} fetchpriority="high" decoding="async" />
+            <figcaption>{coverPhoto.caption}<br />
+              <span>Photo: <a href={coverPhoto.source}>{coverPhoto.credit}</a> · <a href={coverPhoto.licenseUrl}>{coverPhoto.license}</a> · Resized and compressed</span>
+            </figcaption>
+          </figure>
+        )}
 
         <!-- Affiliate Disclosure -->
         <AffiliateDisclosure />
@@ -171,6 +182,16 @@ const breadcrumbSchema = {
     margin: 2rem auto;
     padding: 0 1.5rem;
   }
+  .post-main.illustrated-post { width: 100%; max-width: 768px; box-sizing: border-box; }
+  .cover-photo, .prose :global(.article-photo) { margin: 1.5rem 0; }
+  .cover-photo img, .prose :global(.article-photo img) { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .cover-photo figcaption, .prose :global(.article-photo figcaption) { color: #53667e; font-size: .78rem; line-height: 1.5; margin-top: .45rem; overflow-wrap: anywhere; }
+  .cover-photo figcaption a, .prose :global(.article-photo figcaption a) { color: #17668b; }
+  .prose :global(.article-photo-list) { border-top: 1px solid #e2e8f0; }
+  .prose :global(.bird-photo-row) { display: grid; grid-template-columns: 42% minmax(0,1fr); gap: 1.25rem; align-items: start; padding: 1.15rem 0; border-bottom: 1px solid #e2e8f0; }
+  .prose :global(.bird-photo-row .article-photo) { margin: 0; min-width: 0; }
+  .prose :global(.bird-photo-row .article-photo img) { max-height: 255px; object-fit: contain; background: #f1f5f9; }
+  .prose :global(.bird-photo-description strong) { display: block; margin-bottom: .25rem; }
   .hero-image {
     margin-bottom: 2rem;
   }
@@ -307,5 +328,9 @@ const breadcrumbSchema = {
   @media (max-width: 640px) {
     .post-header h1 { font-size: 1.6rem; }
     .related-grid { grid-template-columns: 1fr; }
+    .post-main.illustrated-post { padding: 0 1rem; }
+    .illustrated-post .prose :global(table) { display: block; overflow-x: auto; max-width: 100%; }
+    .prose :global(.bird-photo-row) { grid-template-columns: 1fr; gap: .5rem; }
+    .prose :global(.bird-photo-row .article-photo img) { max-height: none; }
   }
 </style>

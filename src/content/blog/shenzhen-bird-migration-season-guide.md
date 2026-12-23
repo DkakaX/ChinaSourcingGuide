@@ -2,6 +2,16 @@
 title: "Shenzhen Bird Migration Season: When and Where to Watch"
 description: "Discover Shenzhen Bay's migratory birds, the best birdwatching season, where to see black-faced spoonbills, and why the city's wetlands matter."
 pubDate: 2026-12-23
+coverPhoto:
+  src: "/images/shenzhen/bird-migration-season/shenzhen-bay-egret.webp"
+  width: 1200
+  height: 900
+  alt: "An egret on the Shenzhen Bay shoreline, September 2011."
+  caption: "An egret on the Shenzhen Bay shoreline, September 2011."
+  credit: "JHH755 / Wikimedia Commons"
+  source: "https://commons.wikimedia.org/wiki/File:A_bird_in_Shenzhen_Bay.jpg"
+  license: "CC BY-SA 3.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 category: "Shenzhen Attractions"
 tags: ["Shenzhen birdwatching", "Shenzhen Bay", "migratory birds", "black-faced spoonbill", "winter activities", "mangrove wetlands"]
 author: "China Market Guide"
@@ -19,9 +29,7 @@ According to Shenzhen's Nanshan District government, approximately 100,000 migra
 
 Three birds to look out for are:
 
-- **Black-faced spoonbill (黑脸琵鹭):** A distinctive white waterbird with a black, spoon-shaped bill. It sweeps its bill through shallow water while searching for food.
-- **Black-headed gull (红嘴鸥):** Look for these lively gulls flying above the water or resting near the shore.
-- **Great cormorant (鸬鹚):** An accomplished diving bird that catches fish underwater. During the migration season, visitors may see cormorants gathering or flying together.
+<div class="article-photo-list"><div class="bird-photo-row"><figure class="article-photo"><img src="/images/shenzhen/bird-migration-season/black-faced-spoonbills.webp" width="960" height="720" alt="Black-faced spoonbills — Hong Kong. Species identification photo." loading="lazy" decoding="async"><figcaption>Black-faced spoonbills — Hong Kong. Species identification photo.<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Platalea_minor.jpg">Charles Lam / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Resized and compressed</span></figcaption></figure><div class="bird-photo-description"><strong>Black-faced spoonbill (黑脸琵鹭):</strong> A distinctive white waterbird with a black, spoon-shaped bill. It sweeps its bill through shallow water while searching for food.</div></div><div class="bird-photo-row"><figure class="article-photo"><img src="/images/shenzhen/bird-migration-season/black-headed-gull.webp" width="960" height="720" alt="Black-headed gull at Mai Po, Hong Kong, March 2011." loading="lazy" decoding="async"><figcaption>Black-headed gull at Mai Po, Hong Kong, March 2011.<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Calling_(5538158443).jpg">Charles Lam / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Resized and compressed</span></figcaption></figure><div class="bird-photo-description"><strong>Black-headed gull (红嘴鸥):</strong> Look for these lively gulls flying above the water or resting near the shore.</div></div><div class="bird-photo-row"><figure class="article-photo"><img src="/images/shenzhen/bird-migration-season/great-cormorant.webp" width="600" height="800" alt="Great cormorant at Mai Po, Hong Kong, November 2007." loading="lazy" decoding="async"><figcaption>Great cormorant at Mai Po, Hong Kong, November 2007.<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Great_Cormorant_Mai_Po.jpg">Hkchan123 / Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain">Public domain</a> · Resized and compressed</span></figcaption></figure><div class="bird-photo-description"><strong>Great cormorant (鸬鹚):</strong> An accomplished diving bird that catches fish underwater. During the migration season, visitors may see cormorants gathering or flying together.</div></div></div>
 
 ## Where and When to Go Birdwatching in Shenzhen
 
@@ -36,6 +44,8 @@ Three birds to look out for are:
 Shenzhen's urban management authority recommends September to May as the main birdwatching period. Autumn and winter are particularly rewarding seasons to visit. Check the local tide forecast before going: exposed mudflats often provide good opportunities to watch waterbirds feeding. Sightings depend on the weather, tides and the birds themselves.
 
 ## History: Why Do Migratory Birds Choose Shenzhen Bay?
+
+<figure class="article-photo"><img src="/images/shenzhen/bird-migration-season/shenzhen-bay-wetlands.webp" width="960" height="641" alt="Shenzhen Bay Park coastal wetlands, June 2017. Habitat photograph, not a winter migration scene." loading="lazy" decoding="async"><figcaption>Shenzhen Bay Park coastal wetlands, June 2017. Habitat photograph, not a winter migration scene.<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3%E7%81%A3%E5%85%AC%E5%9C%92_Shenzhen_Bay_Park_%E6%BF%95%E5%9C%B0_%E6%B3%A5%E7%81%98_%E6%B2%BC%E6%BE%A4_wetland_waterfront_June_2017_IX1_(2).jpg">Ahyausharsae / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
 
 The bay's shallow waters, tidal mudflats and mangrove forests provide natural food and resting habitats for migratory birds.
 
