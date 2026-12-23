@@ -2,6 +2,16 @@
 title: "What Is Window of the World in Shenzhen? A Park of Global Landmarks"
 description: "Learn what Shenzhen's Window of the World is, what miniature landmarks and themed areas it features, and why visitors may want to explore it."
 pubDate: 2026-12-21
+coverPhoto:
+  src: "/images/shenzhen/window-of-the-world/wow-pyramids.webp"
+  width: 1200
+  height: 900
+  alt: "Replica pyramids, Sphinx and Eiffel Tower at Shenzhen Window of the World (November 2013)."
+  caption: "Replica pyramids, Sphinx and Eiffel Tower at Shenzhen Window of the World (November 2013)."
+  credit: "Sarbast.T.Hameed / Wikimedia Commons"
+  source: "https://commons.wikimedia.org/wiki/File:Replica_of_Pyramids_and_Sphinx.jpg"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 category: "Shenzhen Attractions"
 tags: ["Shenzhen", "Window of the World", "theme park", "attractions", "culture"]
 author: "China Market Guide"
@@ -15,6 +25,8 @@ The idea is simple: visitors can see scaled recreations of well-known sights fro
 
 Window of the World is a replica and cultural theme park located on Shennan Avenue in Nanshan District. It brings together miniature landscapes and landmark recreations from different regions, alongside themed activities and performances.
 
+<figure class="article-photo"><img src="/images/shenzhen/window-of-the-world/wow-panorama.webp" width="1200" height="330" alt="Window of the World, Shenzhen (August 2011; historical panorama)." loading="lazy" decoding="async"><figcaption>Window of the World, Shenzhen (August 2011; historical panorama).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Window_of_the_world.jpg">Ssriram mt / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Resized and compressed</span></figcaption></figure>
+
 According to the attraction's operator, the park includes World Square, Asia Area, Oceania Area, Europe Area, Africa Area, America Area, World Sculpture Park and International Street. The operator describes more than 130 miniature landscapes of famous scenic spots.
 
 The park's presentation and event program may change, so check current information before visiting.
@@ -24,6 +36,8 @@ The park's presentation and event program may change, so check current informati
 ### Famous Landmarks in Miniature
 
 The park recreates recognizable landmarks from around the world. Examples described by Shenzhen Government Online include Egypt's pyramids, the Arc de Triomphe in Paris, India's Taj Mahal and Italy's Leaning Tower of Pisa.
+
+<figure class="article-photo"><img src="/images/shenzhen/window-of-the-world/wow-bridge.webp" width="1200" height="863" alt="Tower Bridge replica at Shenzhen Window of the World (March 2009; historical photograph)." loading="lazy" decoding="async"><figcaption>Tower Bridge replica at Shenzhen Window of the World (March 2009; historical photograph).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Tower_Brigde_Shenzhen._(11992544924).jpg">Bernard Spragg. NZ / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · Resized and compressed</span></figcaption></figure>
 
 These are themed replicas, not the original historical structures. Their appeal is that visitors can see a range of globally recognized designs within one attraction.
 

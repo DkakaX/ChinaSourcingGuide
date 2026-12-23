@@ -103,7 +103,7 @@ const breadcrumbSchema = {
 
         {coverPhoto && (
           <figure class="cover-photo">
-            <img src={coverPhoto.src} width={coverPhoto.width} height={coverPhoto.height} alt={coverPhoto.alt} fetchpriority="high" decoding="async" />
+            <img class:list={{ "portrait-cover": coverPhoto.height > coverPhoto.width }} src={coverPhoto.src} width={coverPhoto.width} height={coverPhoto.height} alt={coverPhoto.alt} fetchpriority="high" decoding="async" />
             <figcaption>{coverPhoto.caption}<br />
               <span>Photo: <a href={coverPhoto.source}>{coverPhoto.credit}</a> · <a href={coverPhoto.licenseUrl}>{coverPhoto.license}</a> · Resized and compressed</span>
             </figcaption>
@@ -185,6 +185,7 @@ const breadcrumbSchema = {
   .post-main.illustrated-post { width: 100%; max-width: 768px; box-sizing: border-box; }
   .cover-photo, .prose :global(.article-photo) { margin: 1.5rem 0; }
   .cover-photo img, .prose :global(.article-photo img) { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .cover-photo img.portrait-cover { max-height: 470px; object-fit: contain; background: #f1f5f9; }
   .cover-photo figcaption, .prose :global(.article-photo figcaption) { color: #53667e; font-size: .78rem; line-height: 1.5; margin-top: .45rem; overflow-wrap: anywhere; }
   .cover-photo figcaption a, .prose :global(.article-photo figcaption a) { color: #17668b; }
   .prose :global(.article-photo-list) { border-top: 1px solid #e2e8f0; }

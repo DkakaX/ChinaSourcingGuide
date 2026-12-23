@@ -2,6 +2,16 @@
 title: "What Is Huaqiangbei? Inside Shenzhen's Famous Electronics Market"
 description: "Learn what Huaqiangbei is, how Shenzhen's electronics district developed, what products you can find there and why it matters to buyers and tech enthusiasts."
 pubDate: 2026-12-21
+coverPhoto:
+  src: "/images/shenzhen/huaqiangbei/huaqiangbei-cross.webp"
+  width: 1200
+  height: 1601
+  alt: "Huaqiangbei and Shennan Road intersection, with SEG Plaza (Shenzhen, February 2021)."
+  caption: "Huaqiangbei and Shennan Road intersection, with SEG Plaza (Shenzhen, February 2021)."
+  credit: "Charlie fong / Wikimedia Commons"
+  source: "https://commons.wikimedia.org/wiki/File:Huaqiangbei%26Shennan_Cross2021.jpg"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 category: "Shenzhen Markets"
 tags: ["Huaqiangbei", "Shenzhen", "electronics market", "electronic components", "sourcing"]
 author: "China Market Guide"
@@ -21,6 +31,8 @@ The area contains multiple specialist markets and buildings. Different floors an
 
 Huaqiangbei's development is closely linked to Shenzhen's early industrial growth.
 
+<figure class="article-photo"><img src="/images/shenzhen/huaqiangbei/huaqiangbei-inside.webp" width="1200" height="900" alt="A sales area inside SEG Plaza, Shenzhen (August 2010; historical photograph)." loading="lazy" decoding="async"><figcaption>A sales area inside SEG Plaza, Shenzhen (August 2010; historical photograph).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Inside_SEG_Plaza_(Bobbie_Johnson)_-_Flickr.jpg">Bobbie Johnson / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Resized and compressed</span></figcaption></figure>
+
 According to an account published by Shenzhen Government Online, the area was originally part of the Shangbu Industrial Zone, planned in the early 1980s with a focus on electronics manufacturing and processing. Electronics companies gradually gathered in the area.
 
 In March 1988, SEG established an electronics supporting market in Huaqiangbei to address the shortage of electronic components and provide a trading place for businesses. That market became an important milestone in the development of the district.
@@ -30,6 +42,8 @@ Over time, electronics trading, component distribution, repair services and rela
 ## What Can You Find in Huaqiangbei?
 
 The product range varies by market and seller, but visitors may encounter categories such as:
+
+<figure class="article-photo"><img src="/images/shenzhen/huaqiangbei/huaqiangbei-stalls.webp" width="1200" height="900" alt="Interior of a Huaqiangbei electronics market documented by the HQBS mapping project (April 2013; historical photograph)." loading="lazy" decoding="async"><figcaption>Interior of a Huaqiangbei electronics market documented by the HQBS mapping project (April 2013; historical photograph).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:HQBS-B06-INSIDE-09-01_(13194736135).jpg">oomlout / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Resized and compressed</span></figcaption></figure>
 
 - **Electronic components:** resistors, capacitors, connectors, sensors and integrated circuits.
 - **Phone accessories:** cases, cables, chargers, screens and repair parts.
