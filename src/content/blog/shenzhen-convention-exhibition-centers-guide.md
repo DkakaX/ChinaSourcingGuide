@@ -2,6 +2,16 @@
 title: "Which Shenzhen Exhibition Center Should You Visit?"
 description: "Compare Shenzhen Convention & Exhibition Center in Futian with Shenzhen World in Bao'an. Find the venue addresses, metro stops and travel tips."
 pubDate: 2026-12-22
+coverPhoto:
+  src: "/images/shenzhen/exhibition-centers/cec-futian-aerial.webp"
+  width: 960
+  height: 790
+  alt: "Shenzhen Convention & Exhibition Center, Futian, seen from Ping An Finance Centre (November 2019; historical view)."
+  caption: "Shenzhen Convention & Exhibition Center, Futian, seen from Ping An Finance Centre (November 2019; historical view)."
+  credit: "Mx. Granger / Wikimedia Commons"
+  source: "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E9%99%85%E8%A7%82%E5%85%89%E5%B1%82_2019_-_07.jpg"
+  license: "CC0 1.0"
+  licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 category: "Shenzhen Markets"
 tags: ["Shenzhen business travel", "Shenzhen exhibition center", "Shenzhen World", "trade shows", "Futian", "Bao'an"]
 author: "China Market Guide"
@@ -28,11 +38,15 @@ Both venues host exhibitions, conferences and business events. They have separat
 
 The Futian venue sits in Shenzhen's central business district, close to the city's commercial and financial activity. Metro lines 1 and 4 serve Convention & Exhibition Center station.
 
+<figure class="article-photo"><img src="/images/shenzhen/exhibition-centers/cec-metro.webp" width="802" height="1200" alt="Convention &amp; Exhibition Center metro station platform, Futian, Shenzhen (June 2017; historical photograph)." loading="lazy" decoding="async"><figcaption>Convention &amp; Exhibition Center metro station platform, Futian, Shenzhen (June 2017; historical photograph).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_CEC_%E6%9C%83%E5%B1%95%E4%B8%AD%E5%BF%83%E7%AB%99_Convention_%26_Exhibition_Center_station_platform_June_2017_IX1_(3).jpg">Mosnaidaipro / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
+
 Buyers planning to visit both a trade show in Futian and the [Huaqiangbei electronics district](/blog/shenzhen-huaqiangbei-electronics-market-guide/) may find it practical to group these activities into the same part of their trip.
 
 ## Discover Shenzhen World in Bao'an
 
 Shenzhen World lies close to the city's airport in its western district of Bao'an. According to the venue's official introduction, the halls are connected by a central corridor approximately 1.75 kilometers long.
+
+<figure class="article-photo"><img src="/images/shenzhen/exhibition-centers/cec-baoan-south.webp" width="960" height="640" alt="South gate of Shenzhen World Exhibition &amp; Convention Center, Bao’an (September 2021)." loading="lazy" decoding="async"><figcaption>South gate of Shenzhen World Exhibition &amp; Convention Center, Bao’an (September 2021).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E5%9B%BD%E9%99%85%E4%BC%9A%E5%B1%95%E4%B8%AD%E5%BF%83.jpg">Ufoismey3k / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
 
 There are two main registration lobbies. Shenzhen World station (国展站) serves the South Lobby, while Shenzhen World North (国展北站) serves the North Lobby. Check the organizer's entrance and hall guidance in advance.
 

@@ -2,6 +2,16 @@
 title: "What Is Shenzhen North Railway Station? A Visitor's Guide"
 description: "Get to know Shenzhen North Railway Station in Longhua, its metro connections, railway history and practical tips for international business travelers."
 pubDate: 2026-12-22
+coverPhoto:
+  src: "/images/shenzhen/north-railway-station/north-station.webp"
+  width: 1200
+  height: 800
+  alt: "Shenzhen North Railway Station, Longhua District, Shenzhen (January 2026)."
+  caption: "Shenzhen North Railway Station, Longhua District, Shenzhen (January 2026)."
+  credit: "Dinkun Chen / Wikimedia Commons"
+  source: "https://commons.wikimedia.org/wiki/File:SHENZHEN_NORTH_RAILWAY_STATION_(2).jpg"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 category: "Shenzhen Transport"
 tags: ["Shenzhen North Railway Station", "Shenzhen high-speed rail", "Shenzhen metro", "Longhua", "China train travel", "business travel"]
 author: "China Market Guide"
@@ -14,6 +24,8 @@ If you are traveling to Shenzhen by train from another city in China, your ticke
 ## What Is Shenzhen North Railway Station?
 
 The station is located at 28 Zhiyuan Middle Road, Minzhi Subdistrict, Longhua District (龙华区民治街道致远中路28号). It is part of the city's network of major passenger railway stations.
+
+<figure class="article-photo"><img src="/images/shenzhen/north-railway-station/north-waiting.webp" width="1200" height="900" alt="Shenzhen North Railway Station waiting area (July 2023)." loading="lazy" decoding="async"><figcaption>Shenzhen North Railway Station waiting area (July 2023).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Shenzhen_North_railway_station_waiting_area.jpg">Percival Kestreltail / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
 
 Check the precise station name on your ticket. Shenzhen has several train stations that appear similar to a first-time visitor.
 
@@ -28,6 +40,8 @@ These are separate railway stations. Confirm your departure or arrival point bef
 ## How Can You Continue Your Journey From Shenzhen North?
 
 Shenzhen's transport authority identifies Shenzhen North as a railway hub served by Metro Lines 4, 5 and 6, along with buses, long-distance coach services and taxi connections.
+
+<figure class="article-photo"><img src="/images/shenzhen/north-railway-station/north-metro.webp" width="1200" height="800" alt="North-side platform of Shenzhen Metro Line 5 at Shenzhen North Station (October 2025)." loading="lazy" decoding="async"><figcaption>North-side platform of Shenzhen Metro Line 5 at Shenzhen North Station (October 2025).<br><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Platform_of_L5_(N)%2C_Shenzhen_North_Station%2C_Shenzhen_Metro_20251018.jpg">Tim Wu / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and compressed</span></figcaption></figure>
 
 Follow the station's current signs to find the appropriate transfer area. Your choice of transport will depend on your destination within the city and the travel conditions on the day.
 
